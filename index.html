@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183f3a">
+  <meta name="description" content="繁體中文介面、365日完整法國法語課程、DELF A2四技能練習及固定法語音檔。">
+  <title>DELF A2 法語學習室｜365 日完整課程</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="DELF A2 首頁">
+        <span class="brand-mark">FR</span>
+        <span><strong>DELF A2</strong><small>法語學習室</small></span>
+      </a>
+      <div class="sidebar-label">學習空間</div>
+      <nav class="main-nav" aria-label="主要導覽">
+        <button class="nav-item active" data-view="home"><span>⌂</span>學習總覽</button>
+        <button class="nav-item" data-view="lesson"><span>▤</span>每日課程</button>
+        <button class="nav-item" data-view="review"><span>↻</span>生字重溫</button>
+        <button class="nav-item" data-view="exam"><span>✓</span>DELF A2 模擬</button>
+        <button class="nav-item" data-view="progress"><span>▥</span>學習進度</button>
+      </nav>
+      <div class="sidebar-label second-label">個人設定</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-view="settings"><span>⚙</span>設定與備份</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="voice-chip"><span class="voice-dot"></span><div><strong>固定法國法語音檔</strong><small>fr-FR · eSpeak 合成聲線</small></div></div>
+        <small class="sidebar-foot">365 日課程 · 每日約 30 分鐘</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="開啟選單">☰</button>
+        <div class="breadcrumb"><span>DELF A2</span><i>/</i><strong id="pageName">學習總覽</strong></div>
+        <div class="top-actions">
+          <span class="today-date" id="todayDate"></span>
+          <button class="avatar" data-view="settings" aria-label="設定">FR</button>
+        </div>
+      </header>
+      <div class="content-wrap" id="app" aria-live="polite">
+        <div class="loading-state"><div class="loader"></div><p>正在載入 365 日法語課程…</p></div>
+      </div>
+      <footer class="site-footer">
+        <span>DELF A2 法語學習室</span><span>自製教材 · 非官方考題 · 固定合成法語音檔</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="lessonAudio" preload="none"></audio>
+  <script src="./app.js" defer></script>
+</body>
+</html>

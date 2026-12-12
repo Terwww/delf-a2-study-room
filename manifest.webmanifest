@@ -1,0 +1,13 @@
+{
+  "name": "DELF A2 法語學習室｜365 日完整課程",
+  "short_name": "DELF A2",
+  "description": "繁體中文介面、365日法國法語課程、固定法語音檔及 DELF A2 四技能練習。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#173d37",
+  "icons": [
+    {"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
