@@ -1,0 +1,12 @@
+[
+  {"fr":"déménager","ipa":"/de.me.na.ʒe/","pos":"verbe","zh":"搬家","en":"to move house","topic":"居住","example":"Nous allons déménager à Calgary.","exampleZh":"我們將會搬到卡加利。"},
+  {"fr":"quartier","ipa":"/kaʁ.tje/","pos":"nom masculin","zh":"社區；街區","en":"neighbourhood","topic":"居住","example":"J'aime beaucoup mon quartier.","exampleZh":"我很喜歡我的社區。"},
+  {"fr":"rendez-vous","ipa":"/ʁɑ̃.de.vu/","pos":"nom masculin","zh":"預約；約會","en":"appointment","topic":"日常生活","example":"J'ai un rendez-vous chez le médecin.","exampleZh":"我預約了看醫生。"},
+  {"fr":"ordonnance","ipa":"/ɔʁ.dɔ.nɑ̃s/","pos":"nom féminin","zh":"醫生處方","en":"prescription","topic":"健康","example":"Le médecin me donne une ordonnance.","exampleZh":"醫生給我一張處方。"},
+  {"fr":"embouteillage","ipa":"/ɑ̃.bu.tɛ.jaʒ/","pos":"nom masculin","zh":"交通擠塞","en":"traffic jam","topic":"交通","example":"Il y a beaucoup d'embouteillages ce matin.","exampleZh":"今天早上交通非常擠塞。"},
+  {"fr":"économiser","ipa":"/e.kɔ.nɔ.mi.ze/","pos":"verbe","zh":"節省；儲蓄","en":"to save money; to save","topic":"金錢","example":"J'essaie d'économiser de l'argent.","exampleZh":"我正在嘗試儲蓄。"},
+  {"fr":"améliorer","ipa":"/a.me.ljɔ.ʁe/","pos":"verbe","zh":"改善；提升","en":"to improve","topic":"學習","example":"Je veux améliorer mon français.","exampleZh":"我想提升我的法文。"},
+  {"fr":"expérience","ipa":"/ɛk.spe.ʁjɑ̃s/","pos":"nom féminin","zh":"經驗","en":"experience","topic":"工作","example":"J'ai dix ans d'expérience professionnelle.","exampleZh":"我有十年工作經驗。"},
+  {"fr":"pourtant","ipa":"/puʁ.tɑ̃/","pos":"adverbe","zh":"然而；可是","en":"however; yet","topic":"連接詞","example":"Il fait froid, pourtant je vais sortir.","exampleZh":"天氣很冷，但我仍然會外出。"},
+  {"fr":"d'habitude","ipa":"/da.bi.tyd/","pos":"expression","zh":"平時；通常","en":"usually","topic":"日常生活","example":"D'habitude, je me lève à sept heures.","exampleZh":"我平時七點起床。"}
+]

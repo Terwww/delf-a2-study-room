@@ -1,0 +1,12 @@
+[
+  {"fr":"bonjour","ipa":"/bɔ̃.ʒuʁ/","pos":"interjection","zh":"你好；早安","en":"hello; good morning","topic":"問候","example":"Bonjour, comment allez-vous ?","exampleZh":"你好，你近來好嗎？"},
+  {"fr":"merci","ipa":"/mɛʁ.si/","pos":"interjection","zh":"謝謝","en":"thank you","topic":"問候","example":"Merci beaucoup pour votre aide.","exampleZh":"非常感謝你的幫忙。"},
+  {"fr":"au revoir","ipa":"/o ʁə.vwaʁ/","pos":"expression","zh":"再見","en":"goodbye","topic":"問候","example":"Au revoir et à demain !","exampleZh":"再見，明天見！"},
+  {"fr":"maison","ipa":"/mɛ.zɔ̃/","pos":"nom féminin","zh":"房屋；家","en":"house; home","topic":"家庭","example":"J'habite dans une petite maison.","exampleZh":"我住在一間小房子裡。"},
+  {"fr":"famille","ipa":"/fa.mij/","pos":"nom féminin","zh":"家庭；家人","en":"family","topic":"家庭","example":"Ma famille habite à Calgary.","exampleZh":"我的家人住在卡加利。"},
+  {"fr":"enfant","ipa":"/ɑ̃.fɑ̃/","pos":"nom masculin","zh":"小朋友；孩子","en":"child","topic":"家庭","example":"J'ai un enfant.","exampleZh":"我有一個孩子。"},
+  {"fr":"eau","ipa":"/o/","pos":"nom féminin","zh":"水","en":"water","topic":"飲食","example":"Je voudrais un verre d'eau.","exampleZh":"我想要一杯水。"},
+  {"fr":"pain","ipa":"/pɛ̃/","pos":"nom masculin","zh":"麵包","en":"bread","topic":"飲食","example":"Je mange du pain au petit-déjeuner.","exampleZh":"我早餐吃麵包。"},
+  {"fr":"école","ipa":"/e.kɔl/","pos":"nom féminin","zh":"學校","en":"school","topic":"日常生活","example":"Mon fils va à l'école.","exampleZh":"我的兒子去上學。"},
+  {"fr":"travail","ipa":"/tʁa.vaj/","pos":"nom masculin","zh":"工作","en":"work; job","topic":"工作","example":"Je travaille à la maison.","exampleZh":"我在家工作。"}
+]

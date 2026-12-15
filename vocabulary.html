@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7f1">
+<title>A1–A2 法文詞彙庫</title>
+<style>
+:root{--green:#315c48;--light:#edf3ec;--cream:#f7f7f1;--ink:#26352d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:var(--green);color:white;padding:22px max(18px,calc((100% - 900px)/2))}
+header a{color:#e4eee5;text-decoration:none;font-size:14px}
+header h1{font-size:25px;margin:16px 0 5px}
+header p{margin:0;color:#dce9df;font-size:14px}
+main{max-width:900px;margin:24px auto;padding:0 16px 50px}
+.levels{display:flex;gap:10px;margin-bottom:16px}
+.levels button{flex:1;padding:13px;border:1px solid #cbd7cb;border-radius:12px;background:white;color:var(--green);font-weight:700;font-size:16px}
+.levels button.active{background:var(--green);color:white;border-color:var(--green)}
+input,select{width:100%;padding:13px;border:1px solid #ccd5cc;border-radius:10px;background:white;font-size:16px;margin-bottom:12px;color:var(--ink)}
+.count{font-size:13px;color:#65736a;margin:5px 0 14px}
+.card{background:white;border:1px solid #e1e6df;border-radius:14px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #20302008}
+.wordline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.word{font-size:23px;font-weight:750;color:var(--green)}
+.ipa{font-size:14px;color:#68766d;margin-top:3px}
+.fav{border:0;background:#f0f4ef;border-radius:9px;padding:9px 12px;font-size:18px}
+.meaning{font-size:17px;font-weight:650;margin:12px 0 4px}
+.meta{font-size:12px;color:#65736a}
+.example{background:#f5f7f2;border-radius:9px;padding:12px;margin-top:12px;font-size:15px}
+.example .translation{color:#65736a;margin-top:5px;font-size:14px}
+.empty{text-align:center;padding:35px;color:#68766d}
+footer{text-align:center;color:#7b877e;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<a href="./index.html">← 返回每日課程</a>
+<h1>法文 A1–A2 詞彙庫</h1>
+<p>French Vocabulary · 繁體中文解釋 · IPA · 例句</p>
+</header>
+<main>
+<div class="levels">
+<button class="active" data-level="a1">A1 初級</button>
+<button data-level="a2">A2 初中級</button>
+</div>
+<input id="search" type="search" placeholder="搜尋法文、中文或英文…">
+<select id="topic"><option value="">所有主題</option></select>
+<label style="display:flex;align-items:center;gap:9px;font-size:14px;margin:2px 0 12px">
+<input id="favoritesOnly" type="checkbox" style="width:18px;height:18px;margin:0"> 只顯示收藏生字
+</label>
+<div class="count" id="count">正在載入詞彙…</div>
+<section id="results"></section>
+</main>
+<footer>DELF A2 Study Room · 個人學習詞彙庫</footer>
+<script>
+const state={level:"a1",data:[],favorites:new Set(JSON.parse(localStorage.getItem("delf-vocab-favorites")||"[]"))};
+const results=document.getElementById("results");
+const search=document.getElementById("search");
+const topic=document.getElementById("topic");
+const count=document.getElementById("count");
+const favoritesOnly=document.getElementById("favoritesOnly");
+
+async function load(){
+ try{
+  const response=await fetch("./data/vocabulary/vocabulary-"+state.level+".json");
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  state.data=await response.json();
+  const topics=[...new Set(state.data.map(x=>x.topic))].sort();
+  topic.innerHTML='<option value="">所有主題</option>'+topics.map(x=>'<option value="'+x+'">'+x+'</option>').join("");
+  render();
+ }catch(e){
+  count.textContent="未能載入詞彙資料，請檢查 JSON 檔案。";
+  results.innerHTML='<div class="empty">載入失敗：'+e.message+'</div>';
+ }
+}
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const selected=topic.value;
+ const items=state.data.filter(x=>{
+  const text=[x.fr,x.ipa,x.zh,x.en,x.topic,x.example,x.exampleZh].join(" ").toLowerCase();
+  return (!q||text.includes(q))&&(!selected||x.topic===selected)&&(!favoritesOnly.checked||state.favorites.has(x.fr));
+ });
+ count.textContent="顯示 "+items.length+" / "+state.data.length+" 個詞彙";
+ if(!items.length){results.innerHTML='<div class="empty">找不到符合條件的詞彙。</div>';return;}
+ results.innerHTML=items.map(x=>{
+  const saved=state.favorites.has(x.fr);
+  return `<article class="card">
+   <div class="wordline">
+    <div><div class="word">${x.fr}</div><div class="ipa">${x.ipa}</div></div>
+    <button class="fav" data-fav="${x.fr}" aria-label="收藏">${saved?"★":"☆"}</button>
+   </div>
+   <div class="meaning">${x.zh}</div>
+   <div class="meta">${x.en} · ${x.pos} · ${x.topic}</div>
+   <div class="example"><div>${x.example}</div><div class="translation">${x.exampleZh}</div></div>
+  </article>`;
+ }).join("");
+}
+document.querySelectorAll("[data-level]").forEach(btn=>btn.addEventListener("click",()=>{
+ state.level=btn.dataset.level;
+ document.querySelectorAll("[data-level]").forEach(b=>b.classList.toggle("active",b===btn));
+ load();
+}));
+search.addEventListener("input",render);
+topic.addEventListener("change",render);
+favoritesOnly.addEventListener("change",render);
+results.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-fav]");
+ if(!btn)return;
+ const word=btn.dataset.fav;
+ if(state.favorites.has(word))state.favorites.delete(word);
+ else state.favorites.add(word);
+ localStorage.setItem("delf-vocab-favorites",JSON.stringify([...state.favorites]));
+ render();
+});
+load();
+</script>
+</body>
+</html>
