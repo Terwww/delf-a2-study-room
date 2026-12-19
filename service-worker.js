@@ -1,4 +1,4 @@
-const CACHE = 'delf-a2-study-v4';
+const CACHE = 'delf-a2-study-v6';
 
 const SHELL = [
   './',

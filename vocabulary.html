@@ -28,6 +28,23 @@ input,select{width:100%;padding:13px;border:1px solid #ccd5cc;border-radius:10px
 .meta{font-size:12px;color:#65736a}
 .example{background:#f5f7f2;border-radius:9px;padding:12px;margin-top:12px;font-size:15px}
 .example .translation{color:#65736a;margin-top:5px;font-size:14px}
+.example .example-ipa{
+  color:#68766d;
+  font-size:13px;
+  margin-top:5px;
+  line-height:1.6;
+}
+
+.speak{
+  border:0;background:#edf3ec;color:#315c48;
+  border-radius:9px;padding:8px 11px;
+  font-size:15px;font-weight:600;cursor:pointer;
+}
+.speak:active{background:#dce9df}
+.word-actions{display:flex;align-items:center;gap:7px}
+.example-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stopSpeech{border:1px solid #cbd7cb;background:white;color:#315c48;
+  border-radius:9px;padding:7px 12px;margin-bottom:10px}
 .empty{text-align:center;padding:35px;color:#68766d}
 footer{text-align:center;color:#7b877e;font-size:12px;padding:25px}
 </style>
@@ -49,6 +66,7 @@ footer{text-align:center;color:#7b877e;font-size:12px;padding:25px}
 <input id="favoritesOnly" type="checkbox" style="width:18px;height:18px;margin:0"> 只顯示收藏生字
 </label>
 <div class="count" id="count">正在載入詞彙…</div>
+<button id="stopSpeech" type="button">■ 停止播放</button>
 <section id="results"></section>
 </main>
 <footer>DELF A2 Study Room · 個人學習詞彙庫</footer>
@@ -73,11 +91,38 @@ async function load(){
   results.innerHTML='<div class="empty">載入失敗：'+e.message+'</div>';
  }
 }
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function speakFrench(text){
+ if(!("speechSynthesis" in window)){
+  alert("此瀏覽器不支援語音播放，請使用 Android Chrome。");
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="fr-FR";
+ utterance.rate=0.85;
+ utterance.pitch=1;
+ const voices=speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase()==="fr-fr")
+   || voices.find(v=>v.lang.toLowerCase().startsWith("fr"));
+ if(voice)utterance.voice=voice;
+ speechSynthesis.speak(utterance);
+}
+
+document.getElementById("stopSpeech").addEventListener("click",()=>{
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+});
+
 function render(){
  const q=search.value.trim().toLowerCase();
  const selected=topic.value;
  const items=state.data.filter(x=>{
-  const text=[x.fr,x.ipa,x.zh,x.en,x.topic,x.example,x.exampleZh].join(" ").toLowerCase();
+  const text=[x.fr,x.ipa,x.zh,x.en,x.topic,x.example,x.exampleIpa,x.exampleZh].join(" ").toLowerCase();
   return (!q||text.includes(q))&&(!selected||x.topic===selected)&&(!favoritesOnly.checked||state.favorites.has(x.fr));
  });
  count.textContent="顯示 "+items.length+" / "+state.data.length+" 個詞彙";
@@ -86,12 +131,22 @@ function render(){
   const saved=state.favorites.has(x.fr);
   return `<article class="card">
    <div class="wordline">
-    <div><div class="word">${x.fr}</div><div class="ipa">${x.ipa}</div></div>
-    <button class="fav" data-fav="${x.fr}" aria-label="收藏">${saved?"★":"☆"}</button>
+    <div><div class="word">${x.fr}</div><div class="ipa">/${x.ipa}/</div></div>
+    <div class="word-actions">
+      <button class="speak" data-speak="${escapeHTML(x.fr)}" type="button">🔊 讀詞語</button>
+      <button class="fav" data-fav="${x.fr}" aria-label="收藏">${saved?"★":"☆"}</button>
+    </div>
    </div>
    <div class="meaning">${x.zh}</div>
-   <div class="meta">${x.en} · ${x.pos} · ${x.topic}</div>
-   <div class="example"><div>${x.example}</div><div class="translation">${x.exampleZh}</div></div>
+   <div class="meta">${x.en ? x.en + " · " : ""}${({noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",conjunction:"連接詞","indefinite article":"不定冠詞",interjection:"感嘆詞",numeral:"數詞","personal pronoun":"人稱代名詞",expression:"慣用語／詞組"})[x.pos] || x.pos} · ${x.topic}${x.gender ? " · " + ({m:"陽性",f:"陰性",mf:"陽性／陰性皆可"})[x.gender] : ""}</div>
+   <div class="example">
+    <div class="example-line">
+      <div>${x.example}</div>
+      <button class="speak" data-speak="${escapeHTML(x.example)}" type="button">🔊 播放</button>
+    </div>
+    <div class="example-ipa">/${x.exampleIpa}/</div>
+    <div class="translation">${x.exampleZh}</div>
+   </div>
   </article>`;
  }).join("");
 }
@@ -104,6 +159,11 @@ search.addEventListener("input",render);
 topic.addEventListener("change",render);
 favoritesOnly.addEventListener("change",render);
 results.addEventListener("click",e=>{
+ const speakBtn=e.target.closest("[data-speak]");
+ if(speakBtn){
+  speakFrench(speakBtn.dataset.speak);
+  return;
+ }
  const btn=e.target.closest("[data-fav]");
  if(!btn)return;
  const word=btn.dataset.fav;
